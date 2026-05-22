@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة العساكر</title>
+    <!-- Google Fonts: Cairo & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container" style="display: none;">
+        <!-- Glassmorphic Main Card -->
+        <div id="roster-window">
+            
+            <!-- Draggable Header -->
+            <div class="window-header drag-handle">
+                <div class="header-title">
+                    <i class="fa-solid fa-shield-halved badge-icon"></i>
+                    <span class="brand-title">Policehub</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-action" id="btn-minimize" title="تصفير الموقع">
+                        <i class="fa-solid fa-arrows-to-dot"></i>
+                    </button>
+                    <button class="btn-action btn-close" id="btn-close-window" title="إغلاق">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="roster-tab">
+                    <i class="fa-solid fa-users"></i> قائمة العساكر
+                </button>
+                <button class="tab-btn" data-tab="profile-tab">
+                    <i class="fa-solid fa-user-gear"></i> ملفك الشخصي
+                </button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="window-content">
+                
+                <!-- Roster Tab -->
+                <div id="roster-tab" class="tab-content active">
+                    <div class="search-bar-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="roster-search" placeholder="ابحث باسم العسكري، الرتبة أو الرمز...">
+                    </div>
+                    <div class="table-container">
+                        <div class="roster-list-container" id="roster-list">
+                            <!-- Dynamic cards go here -->
+                        </div>
+                    </div>
+                    <!-- Legend & Stats -->
+                    <div class="roster-footer">
+                        <div class="stat-item">
+                            <span class="stat-dot green"></span>
+                            <span class="stat-text">متصل بالخدمة: <strong id="count-onduty">0</strong></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-dot red"></span>
+                            <span class="stat-text">خارج الخدمة: <strong id="count-offduty">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile & Settings Tab -->
+                <div id="profile-tab" class="tab-content">
+                    <div class="profile-card">
+                        <div class="avatar-container">
+                            <i class="fa-solid fa-user-shield default-avatar"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="self-name">تحميل الاسم...</h3>
+                            <p id="self-rank">تحميل الرتبة...</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-form">
+                        <h4><i class="fa-solid fa-key"></i> تعديل الرمز العسكري (Callsign)</h4>
+                        <div class="input-group">
+                            <input type="text" id="self-callsign-input" placeholder="مثال: L-100 أو 505">
+                            <button id="btn-save-callsign" class="btn-primary">
+                                <i class="fa-solid fa-save"></i> حفظ التعديل
+                            </button>
+                        </div>
+                        <p class="settings-help">تغيير رمزك العسكري سيظهر فوراً لجميع زملائك بالرتب العسكرية وسيتم تحديثه في قواعد البيانات.</p>
+                    </div>
+
+                    <div class="window-options">
+                        <h4><i class="fa-solid fa-sliders"></i> خيارات الواجهة</h4>
+                        <div class="option-row">
+                            <div class="option-info">
+                                <span class="option-title">تفعيل وضع السحب والإفلات</span>
+                                <span class="option-desc">تتيح لك سحب النافذة ووضعها في أي مكان في الشاشة</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-drag" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="option-row text-center">
+                            <button id="btn-reset-pos" class="btn-secondary">
+                                <i class="fa-solid fa-arrows-rotate"></i> إعادة تعيين موقع النافذة الافتراضي
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal for Supervisor to Edit Others Callsign -->
+            <div id="edit-callsign-modal" class="modal">
+                <div class="modal-content">
+                    <h3>تعديل رمز العسكري</h3>
+                    <p id="modal-officer-name">اسم العسكري</p>
+                    <input type="hidden" id="modal-citizenid">
+                    <div class="input-group">
+                        <input type="text" id="modal-callsign-input" placeholder="الرمز الجديد...">
+                    </div>
+                    <div class="modal-buttons">
+                        <button id="btn-modal-save" class="btn-primary">حفظ</button>
+                        <button id="btn-modal-cancel" class="btn-secondary">إلغاء</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
